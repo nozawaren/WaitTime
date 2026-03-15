@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- Mapper と xmlのマッピング -->
+<mapper namespace="com.example.repository.CouponMapper">
+
+<resultMap type="com.example.domain.attraction.model.MAttraction" id="attraction"> 
+<id column="attraction_id" property="attractionId" /> 
+	<result column="attraction_name" property="attractionName" /> 
+	<result column="min_age" property="minAge" /> 
+	<result column="max_age" property="maxAge" /> 
+	<result column="min_height" property="minHeight" /> 
+	<result column="max_height" property="maxHeight" /> 
+	<result column="guardian_flg" property="guardianFlg" /> 
+	<result column="guardian_max" property="guardianMax" /> 
+	<result column="wait_num" property="waitNum" /> 
+	<result column="wait_time" property="waitTime" /> 
+</resultMap>
+
+<select id="findAttraction" resultType="com.example.domain.attraction.model.MAttraction">
+	select
+		attraction_id ,
+		attraction_name
+	from
+		m_attractions
+</select>
+
+<select id="findHistory" resultType="com.example.domain.attraction.model.MAttraction">
+	select
+		*
+	from 
+		m_attractions 
+	inner join
+		m_wait 
+	on m_attractions.attraction_id = m_wait.attraction_id
+</select>
+
+</mapper>
